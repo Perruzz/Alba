@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generatore deterministico di Alba.xcodeproj (objectVersion = 56)."""
 
+import argparse
 import hashlib
 import os
 from pathlib import Path
@@ -11,6 +12,8 @@ SCHEMES_DIR = PROJECT_DIR / "xcshareddata" / "xcschemes"
 
 APP_DIR = ROOT / "Alba"
 TESTS_DIR = ROOT / "AlbaTests"
+DEFAULT_TEAM = os.environ.get("ALBA_DEVELOPMENT_TEAM", "P859VB24N4")
+DEFAULT_BUNDLE_ID = os.environ.get("ALBA_BUNDLE_ID", "com.perruzz.alba")
 
 
 def make_id(seed: str) -> str:
@@ -67,6 +70,13 @@ def build_group_tree(base: Path, files):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Genera Alba.xcodeproj")
+    parser.add_argument("--team", default=DEFAULT_TEAM, help="Apple DEVELOPMENT_TEAM ID")
+    parser.add_argument("--bundle-id", default=DEFAULT_BUNDLE_ID, help="App PRODUCT_BUNDLE_IDENTIFIER")
+    args = parser.parse_args()
+    dev_team = args.team
+    bundle_id = args.bundle_id
+
     PROJECT_DIR.mkdir(parents=True, exist_ok=True)
     SCHEMES_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -423,6 +433,7 @@ def main():
 \t\t\t\t"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Alba/Alba.entitlements;
 \t\t\t\tCODE_SIGN_STYLE = Automatic;
 \t\t\t\tCURRENT_PROJECT_VERSION = 1;
+\t\t\t\tDEVELOPMENT_TEAM = {dev_team};
 \t\t\t\tGENERATE_INFOPLIST_FILE = NO;
 \t\t\t\tINFOPLIST_FILE = Alba/Info.plist;
 \t\t\t\tLD_RUNPATH_SEARCH_PATHS = (
@@ -430,7 +441,7 @@ def main():
 \t\t\t\t\t"@executable_path/Frameworks",
 \t\t\t\t);
 \t\t\t\tMARKETING_VERSION = 1.0.0;
-\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.perruzz.alba;
+\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = {bundle_id};
 \t\t\t\tPRODUCT_NAME = "$(TARGET_NAME)";
 \t\t\t\tSWIFT_EMIT_LOC_STRINGS = YES;
 \t\t\t}};
@@ -445,6 +456,7 @@ def main():
 \t\t\t\t"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Alba/Alba.entitlements;
 \t\t\t\tCODE_SIGN_STYLE = Automatic;
 \t\t\t\tCURRENT_PROJECT_VERSION = 1;
+\t\t\t\tDEVELOPMENT_TEAM = {dev_team};
 \t\t\t\tGENERATE_INFOPLIST_FILE = NO;
 \t\t\t\tINFOPLIST_FILE = Alba/Info.plist;
 \t\t\t\tLD_RUNPATH_SEARCH_PATHS = (
@@ -452,7 +464,7 @@ def main():
 \t\t\t\t\t"@executable_path/Frameworks",
 \t\t\t\t);
 \t\t\t\tMARKETING_VERSION = 1.0.0;
-\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.perruzz.alba;
+\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = {bundle_id};
 \t\t\t\tPRODUCT_NAME = "$(TARGET_NAME)";
 \t\t\t\tSWIFT_EMIT_LOC_STRINGS = YES;
 \t\t\t}};
@@ -464,9 +476,10 @@ def main():
 \t\t\t\tBUNDLE_LOADER = "$(TEST_HOST)";
 \t\t\t\tCODE_SIGN_STYLE = Automatic;
 \t\t\t\tCURRENT_PROJECT_VERSION = 1;
+\t\t\t\tDEVELOPMENT_TEAM = {dev_team};
 \t\t\t\tGENERATE_INFOPLIST_FILE = YES;
 \t\t\t\tMARKETING_VERSION = 1.0.0;
-\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.perruzz.alba.tests;
+\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = {bundle_id}.tests;
 \t\t\t\tPRODUCT_NAME = "$(TARGET_NAME)";
 \t\t\t\tTEST_HOST = "$(BUILT_PRODUCTS_DIR)/Alba.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Alba";
 \t\t\t}};
@@ -478,9 +491,10 @@ def main():
 \t\t\t\tBUNDLE_LOADER = "$(TEST_HOST)";
 \t\t\t\tCODE_SIGN_STYLE = Automatic;
 \t\t\t\tCURRENT_PROJECT_VERSION = 1;
+\t\t\t\tDEVELOPMENT_TEAM = {dev_team};
 \t\t\t\tGENERATE_INFOPLIST_FILE = YES;
 \t\t\t\tMARKETING_VERSION = 1.0.0;
-\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.perruzz.alba.tests;
+\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = {bundle_id}.tests;
 \t\t\t\tPRODUCT_NAME = "$(TARGET_NAME)";
 \t\t\t\tTEST_HOST = "$(BUILT_PRODUCTS_DIR)/Alba.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Alba";
 \t\t\t}};

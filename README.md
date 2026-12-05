@@ -4,6 +4,35 @@
 
 ---
 
+## Anteprima dell'App
+
+<table>
+  <tr>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/home-tree.png" alt="Home e Albero del Benessere" width="180" /><br />
+      <sub><b>Home &amp; Albero</b><br />Stadio Fioritura e sintesi</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/labs.png" alt="Esami Ematochimici e Vitali" width="180" /><br />
+      <sub><b>Esami &amp; Vitali</b><br />9 aree cliniche e OCR</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/nutrition.png" alt="Passi e Diario Alimentare" width="180" /><br />
+      <sub><b>Passi &amp; Dieta</b><br />Trend, kcal e macro</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/skincare-or-mindfulness.png" alt="Skincare Routine Guidata" width="180" /><br />
+      <sub><b>Skincare Guidata</b><br />Step AM/PM e prodotti</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/weekly-report.png" alt="Protocollo Settimanale PDF" width="180" /><br />
+      <sub><b>Protocollo PDF</b><br />Report della domenica</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Identità Visiva, Animazioni & Gamification
 
 ### Palette Autunnale Pastello (`Theme.swift`)
@@ -85,10 +114,53 @@ Alba/
      CODE_SIGN_IDENTITY="-"
    ```
 
+### Installazione su iPhone fisico & Rinnovo Automatico Wi-Fi (Personal Team 7 giorni)
+
+Il progetto è configurato con firma automatica (`CODE_SIGN_STYLE = Automatic`). Se usi un altro Apple ID / Team ID, rigenera il progetto con:
+```bash
+python3 scripts/generate_xcodeproj.py --team <TUO_TEAM_ID> --bundle-id <TUO_BUNDLE_ID>
+```
+
+Per compilare e installare via cavo da terminale (mantenendo invariati `Bundle ID` e `Team ID` per preservare sempre i dati SwiftData):
+```bash
+xcodebuild \
+  -project Alba.xcodeproj \
+  -scheme Alba \
+  -configuration Debug \
+  -sdk iphoneos \
+  -destination 'id=<UDID_IPHONE>' \
+  -allowProvisioningUpdates \
+  build
+
+xcrun devicectl device install app --device <UDID_IPHONE> <PERCORSO_ALBA_APP>
+```
+
+#### Rinnovo automatico ogni 5 giorni via Wi-Fi (macOS `LaunchAgent`)
+I certificati gratuiti (*Personal Team*) scadono dopo 7 giorni. La repository include [`scripts/renew_alba_wifi.sh`](scripts/renew_alba_wifi.sh) e [`scripts/manage_autorenew.sh`](scripts/manage_autorenew.sh) per rinnovare la firma e reinstallare l'app **in-place** (senza cancellare i dati SwiftData) quando Mac e iPhone sono sulla stessa rete Wi-Fi (o collegati via cavo):
+
+1. Crea il file locale **`~/.alba_device_config`** (non tracciato da git; usa `chmod 600 ~/.alba_device_config`):
+   ```bash
+   ALBA_DEVICE_UDID="<UDID_DEL_TUO_IPHONE>"       # da `xcrun devicectl list devices`
+   ALBA_DEVELOPMENT_TEAM="<TUO_TEAM_ID>"
+   ALBA_BUNDLE_ID="com.perruzz.alba"
+   ALBA_PROJECT_DIR="$HOME/Desktop/Alba"
+   ALBA_MIN_RENEW_DAYS=5
+   ```
+2. Installa e attiva il `LaunchAgent` (`~/Library/LaunchAgents/com.perruzz.alba.autorenew.plist`, attivo ogni 2 ore e ai cambi di rete Wi-Fi):
+   ```bash
+   ./scripts/manage_autorenew.sh install
+   ```
+   *(Se il progetto si trova in `~/Desktop` o `~/Documents`, `manage_autorenew.sh install` installa il runner e uno specchio locale di build in `~/Library/Application Support/Alba/` così `launchd` opera in background senza blocchi TCC di macOS. Dopo eventuali modifiche al codice esegui `./scripts/manage_autorenew.sh sync`.)*
+3. **Comandi utili:**
+   - Verifica stato `LaunchAgent` e raggiungibilità iPhone: `./scripts/manage_autorenew.sh status` (oppure `./scripts/renew_alba_wifi.sh --check`)
+   - Rinnovo manuale immediato: `./scripts/renew_alba_wifi.sh --force`
+   - Consulta i log: `./scripts/manage_autorenew.sh logs` (file `~/Library/Logs/alba-autorenew.log`)
+   - Disattiva e rimuovi il `LaunchAgent`: `./scripts/manage_autorenew.sh uninstall`
+
 ### Configurazione opzionale HealthKit & AI Remota
-- **HealthKit su dispositivo reale:** in Xcode → Target `Alba` → *Signing & Capabilities*, seleziona il tuo **Apple Developer Team** per abilitare il provisioning con `Alba.entitlements`. Senza HealthKit l'app rimane pienamente utilizzabile tramite inserimento manuale.
+- **HealthKit su dispositivo reale:** `Alba.entitlements` abilita `HealthKit` e `NSFileProtectionComplete`. Se una configurazione di account non dovesse supportare un entitlement specifico, tutte le funzioni (passi, distanza, sonno/REM) dispongono di inserimento manuale completo.
 - **API Key AI (Opzionale):** l'app funziona **100% offline** con `LocalMockAIService`. Nelle *Impostazioni* è possibile selezionare Google Gemini o OpenAI inserendo la propria API Key, che viene custodita esclusivamente nel **Keychain** iOS (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly`).
-- **Modalità Demo:** attivabile in Onboarding o nelle *Impostazioni* per popolare immediatamente esami completi sulle 9 aree, grafici, sonno REM, diario e un PDF settimanale di esempio.
+- **Modalità Demo & Screenshot (`DEBUG`):** attivabile in Onboarding o nelle *Impostazioni*; in build `DEBUG` è inoltre disponibile il launch argument `-screenshot-demo <home-tree|labs|nutrition|skincare|mindfulness|sleep|weekly-report>` per aprire direttamente una schermata con dati demo in memoria.
 
 ---
 

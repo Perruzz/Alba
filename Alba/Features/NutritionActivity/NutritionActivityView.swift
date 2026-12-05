@@ -131,11 +131,11 @@ struct NutritionActivityView: View {
                 }
 
                 HStack(spacing: 10) {
-                    AlbaSecondaryButton(title: "Inserisci passi", icon: "pencil") {
+                    AlbaSecondaryButton(title: "Inserisci passi", icon: "pencil", isFullWidth: true) {
                         manualStepsText = "\(max(steps, 6000))"
                         showStepsEditor = true
                     }
-                    AlbaSecondaryButton(title: "Sincronizza Salute", icon: "heart.fill") {
+                    AlbaSecondaryButton(title: "Apple Salute", icon: "heart.fill", isFullWidth: true) {
                         syncFromHealthKit()
                     }
                 }

@@ -69,15 +69,76 @@ struct AlbaApp: App {
     @State private var isInPrivacyCover = false
 
     init() {
+        #if DEBUG
+        let screenshotScreen = Self.screenshotDemoScreen()
+        let useInMemory = screenshotScreen != nil
+        #else
+        let useInMemory = false
+        #endif
+
+        let initialRouter = AppRouter()
+
         do {
-            let container = try AlbaModelContainer.makeContainer()
+            let container = try AlbaModelContainer.makeContainer(inMemory: useInMemory)
             self.modelContainer = container
             let mainContext = container.mainContext
             DemoDataSeeder.seedCulturalArticlesIfNeeded(in: mainContext)
+
+            #if DEBUG
+            if let screen = screenshotScreen {
+                let profile = UserProfile()
+                mainContext.insert(profile)
+                DemoDataSeeder.populateDemoData(in: mainContext, profile: profile)
+                profile.hasCompletedOnboarding = true
+                profile.biometricLockEnabled = false
+                profile.appearanceMode = .light
+                // Porta l'Albero del Benessere allo stadio avanzato "Fioritura" per gli screenshot demo
+                // mantenendo realistico il contatore giornaliero di linfa.
+                mainContext.insert(SapEvent(date: Date().addingDays(-15), action: .workoutCompleted, points: 230, note: "Percorso precedente"))
+                try? mainContext.save()
+
+                switch screen {
+                case "home-tree":
+                    initialRouter.selectedTab = .home
+                case "labs":
+                    initialRouter.selectedTab = .health
+                    initialRouter.healthPath = [.labs]
+                case "nutrition":
+                    initialRouter.selectedTab = .body
+                    initialRouter.bodyPath = [.nutritionActivity]
+                case "skincare":
+                    initialRouter.selectedTab = .mind
+                    initialRouter.mindPath = [.skincare]
+                case "mindfulness":
+                    initialRouter.selectedTab = .mind
+                    initialRouter.mindPath = [.mindfulness]
+                case "sleep":
+                    initialRouter.selectedTab = .health
+                    initialRouter.healthPath = [.sleep]
+                case "weekly-report":
+                    initialRouter.selectedTab = .report
+                default:
+                    initialRouter.selectedTab = .home
+                }
+            }
+            #endif
         } catch {
             fatalError("Impossibile inizializzare il database locale SwiftData di Alba: \(error)")
         }
+
+        _router = State(initialValue: initialRouter)
     }
+
+    #if DEBUG
+    private static func screenshotDemoScreen() -> String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let idx = args.firstIndex(of: "-screenshot-demo"),
+              idx + 1 < args.count else {
+            return nil
+        }
+        return args[idx + 1]
+    }
+    #endif
 
     var body: some Scene {
         WindowGroup {

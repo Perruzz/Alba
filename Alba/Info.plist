@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>it</string>
+	<key>CFBundleDisplayName</key>
+	<string>Alba</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Alba usa la fotocamera per fotografare i tuoi piatti, i referti medici e i tuoi outfit quotidiani. Tutto resta archiviato localmente sul dispositivo.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Alba utilizza Face ID o Touch ID per proteggere i tuoi dati sanitari, il diario emotivo e i referti personali.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Alba legge passi, distanza percorsa, frequenza cardiaca e fasi del sonno da Apple Salute per offrire un quadro olistico del tuo benessere.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Alba può salvare in Apple Salute le sessioni di movimento e mindfulness completate.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Alba accede alle foto che scegli per importare referti medici, riconoscere i piatti o salvare i tuoi outfit.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>

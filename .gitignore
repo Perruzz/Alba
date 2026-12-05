@@ -17,6 +17,10 @@ build/
 .env.*
 Package.resolved
 
+# Local device & auto-renew state (never commit personal UDIDs)
+.alba_device_config
+.alba_autorenew_state
+
 # Temporary / Scratch
 *.tmp
 *.log

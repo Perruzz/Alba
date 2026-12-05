@@ -24,14 +24,14 @@ def collect_files(base: Path):
     swift_files = []
     other_files = []
     for p in sorted(base.rglob("*")):
-        if ".xcassets" in p.parts:
-            if p.name == "Assets.xcassets":
+        if any(part.endswith(".xcassets") for part in p.parts):
+            if p.is_dir() and p.name.endswith(".xcassets"):
                 other_files.append(p)
             continue
         if p.is_file():
             if p.suffix == ".swift":
                 swift_files.append(p)
-            elif p.name in ("Info.plist", "Alba.entitlements"):
+            elif p.name == "Info.plist" or p.suffix == ".entitlements":
                 other_files.append(p)
     return swift_files, other_files
 

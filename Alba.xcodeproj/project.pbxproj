@@ -76,6 +76,7 @@
 		048EE7B0DBFB24E88FFD2F14 /* VisionOCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81F9758F2C26EDE511C7A2E9 /* VisionOCRService.swift */; };
 		19BFDEA57FEAEDC4C2BFFFFC /* WeeklyPDFRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA9118B1521BC9BFDA9E5A5 /* WeeklyPDFRenderer.swift */; };
 		0F7752400CA82F435710C6B1 /* WellnessProgressManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A3367385321444CD4AF04E8 /* WellnessProgressManager.swift */; };
+		5BA0CC7BAAE6375A966A6C74 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87A6D8B3E33500EAD5957A40 /* Assets.xcassets */; };
 		2DC2E4D4645F2FE5C79B5BD3 /* HealthCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F979CBDE169040012F0467 /* HealthCalculatorTests.swift */; };
 		2355175746CC7A7176DB0FD3 /* LabReferenceCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 304078FE05BC00B7EF9E56C8 /* LabReferenceCatalogTests.swift */; };
 		FD5FFF8FEEF48720E7B67BA8 /* SkincareAndWorkoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49B3FA39AE446A3734A211D2 /* SkincareAndWorkoutTests.swift */; };
@@ -166,6 +167,7 @@
 		7AA9118B1521BC9BFDA9E5A5 /* WeeklyPDFRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WeeklyPDFRenderer.swift"; sourceTree = "<group>"; };
 		3A3367385321444CD4AF04E8 /* WellnessProgressManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WellnessProgressManager.swift"; sourceTree = "<group>"; };
 		801B15896B883235BDC0436E /* Alba.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Alba.entitlements"; sourceTree = "<group>"; };
+		87A6D8B3E33500EAD5957A40 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
 		8E9E30742927BB4AEC614E6C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
 		C1F979CBDE169040012F0467 /* HealthCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HealthCalculatorTests.swift"; sourceTree = "<group>"; };
 		304078FE05BC00B7EF9E56C8 /* LabReferenceCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LabReferenceCatalogTests.swift"; sourceTree = "<group>"; };
@@ -220,6 +222,7 @@
 				94570D331DD5606CD551A635 /* Models */,
 				1DDCBE91E9695397AEDD0429 /* Services */,
 				801B15896B883235BDC0436E /* Alba.entitlements */,
+				87A6D8B3E33500EAD5957A40 /* Assets.xcassets */,
 				8E9E30742927BB4AEC614E6C /* Info.plist */,
 			);
 			path = "Alba";
@@ -549,7 +552,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-
+				5BA0CC7BAAE6375A966A6C74 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
